@@ -1,0 +1,139 @@
+=========================================
+TEST 5 - CONFIGURATION
+=========================================
+
+;; TEST 5: Congreso de verano, presupuesto medio-alto, múltiples restricciones soft
+;; Características: congress, summer, 70 invitados, 50-80€, vino general, restricciones soft variadas
+
+(deffunction cargar-solicitud ()
+  (bind ?id test5-congress-summer)
+  
+  (make-instance ?id of solicitud
+    (id ?id)
+    (tipo-evento congress)
+    (temporada summer)
+    (estilo cualquiera)
+    (comensales 70)
+    (precio-min 50.0)
+    (precio-max 80.0)
+    (vino si)
+    (vinos-por-plato no)
+    (bebida-general indistinto)
+    (dietas-obligatorias (create$))
+    (dietas-soft (create$ vegetarian gluten-free))
+    (restricciones-ingredientes (create$ nuts))
+    (restricciones-ingredientes-soft (create$ onion pepper))
+    (mostrar-explicacion si)
+    (opciones-por-categoria 1)
+    (estado pendiente))
+  
+  (printout t "[Data] Test 5: Congress Summer - Loaded successfully!" crlf))
+
+=========================================
+EXECUTION OUTPUT
+=========================================
+
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> CLIPS> +%:#%##%%%%%%%%%%%%%%%%%%%%%
+TRUE
+CLIPS> $!!!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> !!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> +**+**+*+************+**********+***+%%*****+******
+TRUE
+CLIPS> CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> [Data] Test 5: Congress Summer - Loaded successfully!
+CLIPS> [water]
+CLIPS> [low_carb_rosemary_pecan_chicken_salad_on_zucchini_chips]
+CLIPS> TRUE
+CLIPS> [Input] Active request: test5-congress-summer (congress - summer)
+[Filtering] Accepted: 231 | Discarded: 1790
+[Construction] Generating menus with limit 2000...
+[Construction] Candidates: 57 starters, 97 mains, 77 desserts
+[Construction] Completed: 2000 proposals generated (3698 attempts).
+[Validation] Starting declarative validation...
+[Validation] 106 valid menus created.
+[Validation] Menus after proportion validation: 75
+
+=== Budget-Friendly (Economico) ===
+
+* Option 1 (50.0 €/person) *
+  Starter: Garlic Lovers Focaccia with Shallots and Sweet Corn #NationalGarlicDay (14.0 €) [vegetarian, no onion]
+   ↳ gluten-free option: ROMAINE SALAD WITH BACON AND HARD-BOILED EGGS (14.0 €)
+   ↳ without-pepper option: ROMAINE SALAD WITH BACON AND HARD-BOILED EGGS (14.0 €)
+  Main: Chorizo Sweet Potato Chili (21.0 €) [gluten-free, no pepper]
+   ↳ vegetarian option: Pizzetta with Roasted Garlic Bulbs and Cambozola (21.0 €)
+   ↳ without-onion option: Italian Heritage Casserole (21.0 €)
+  Dessert: Low Fat Red Pepper Hummus (10.5 €) [vegetarian, gluten-free, no onion, no pepper]
+  Drink: Kendall-Jackson Cabernet Sauvignon (4.5 €)
+  Total per person: 50.0 € | Total event: 3500.0 € (70 guests)
+  Why: Budget-friendly choice
+       • Starter's salty harmonizes with main's sweet
+       • Warm starter suitable for summer
+       • Light menu (670 kcal) for summer
+       • Medium-complexity dishes for efficient congress service
+       • fusion style main course fits congress
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+       • Avoids all restricted ingredients
+       • Scalable for large event (70 guests)
+
+=== Mid-range options (Medio) ===
+
+* Option 1 (60.0 €/person) *
+  Starter: Apple Cabbage Salad (21.0 €) [vegetarian, gluten-free, no onion]
+  Main: Crispy Baked Hot Chicken Wings with Mustard Dipping Sauce (14.0 €) [gluten-free, no onion]
+   ↳ vegetarian option: Bean Casserole (14.0 €)
+   ↳ without-pepper option: Runner's High Mango Curry (14.0 €)
+  Dessert: Banana Cream Rum Parfaits (21.0 €) [no onion, no pepper]
+   ↳ vegetarian gluten-free option: No-Cook Fig, Buckwheat Honey, and Sea Salt Ice Cream (21.0 €)
+  Drink: Josh Cellars Cabernet Sauvignon (4.0 €)
+  Total per person: 60.0 € | Total event: 4200.0 € (70 guests)
+  Why: Balanced quality-price option
+       • Starter's sweet harmonizes with main's savory
+       • Tangy dessert cleanses palate after fatty main
+       • Cold starter appropriate for summer season
+       • Progression from salad starter to poultry main
+       • Full-bodied red wine complements fatty main course
+       • Medium-complexity dishes for efficient congress service
+       • fusion style main course fits congress
+       • Varied dish categories throughout (no repetition)
+       • Avoids all restricted ingredients
+       • Scalable for large event (70 guests)
+       • Temperature contrast between hot and cold courses
+
+=== Premium selections (Premium) ===
+
+* Option 1 (68.0 €/person) *
+  Starter: Recipe: Summer Vegetable Grain Salad (28.0 €) [vegetarian, gluten-free, no onion]
+   ↳ without-pepper option: Christmas Monkey Bread (28.0 €)
+  Main: Rotisserie Chicken Carnitas with Jalapeño Pineapple Salsa (14.0 €) [gluten-free, no onion, no pepper]
+   ↳ vegetarian option: Runner's High Mango Curry (14.0 €)
+  Dessert: Chilli Pancake Stack (14.0 €) [no onion, no pepper]
+   ↳ vegetarian gluten-free option: Lemon Tart (14.0 €)
+  Drink: Shafer Hillside Select (12.0 €)
+  Total per person: 68.0 € | Total event: 4760.0 € (70 guests)
+  Why: Premium, top-quality selection
+       • Starter's salty harmonizes with main's fatty
+       • Tangy dessert cleanses palate after fatty main
+       • Cold starter appropriate for summer season
+       • Light menu (636 kcal) for summer
+       • Progression from vegetable starter to poultry main
+       • Full-bodied red wine complements fatty main course
+       • Medium-complexity dishes for efficient congress service
+       • fusion style main course fits congress
+       • Wine pairs well with 2 courses
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+       • Avoids all restricted ingredients
+       • Scalable for large event (70 guests)
+       • Temperature contrast between hot and cold courses
+
+=== End of proposal ===
+CLIPS> 

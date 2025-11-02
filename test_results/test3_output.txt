@@ -1,0 +1,129 @@
+=========================================
+TEST 3 - CONFIGURATION
+=========================================
+
+;; TEST 3: Comida familiar de primavera, presupuesto bajo, sin restricciones
+;; Características: familiar, spring, 20 invitados, 25-60€, vino general, sin restricciones
+
+(deffunction cargar-solicitud ()
+  (bind ?id test3-familiar-spring)
+  
+  (make-instance ?id of solicitud
+    (id ?id)
+    (tipo-evento familiar)
+    (temporada spring)
+    (estilo cualquiera)
+    (comensales 20)
+    (precio-min 25.0)
+    (precio-max 60.0)
+    (vino si)
+    (vinos-por-plato si)
+    (bebida-general indistinto)
+    (dietas-obligatorias (create$))
+    (dietas-soft (create$ fish-free))
+    (restricciones-ingredientes (create$))
+    (restricciones-ingredientes-soft (create$))
+    (mostrar-explicacion si)
+    (opciones-por-categoria 1)
+    (estado pendiente))
+  
+  (printout t "[Data] Test 3: Familiar Spring - Loaded successfully!" crlf))
+
+=========================================
+EXECUTION OUTPUT
+=========================================
+
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> CLIPS> +%:#%##%%%%%%%%%%%%%%%%%%%%%
+TRUE
+CLIPS> $!!!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> !!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> +**+**+*+************+**********+***+%%*****+******
+TRUE
+CLIPS> CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> [Data] Test 3: Familiar Spring - Loaded successfully!
+CLIPS> [water]
+CLIPS> [low_carb_rosemary_pecan_chicken_salad_on_zucchini_chips]
+CLIPS> TRUE
+CLIPS> [Input] Active request: test3-familiar-spring (familiar - spring)
+[Filtering] Accepted: 368 | Discarded: 1653
+[Construction] Generating menus with limit 2000...
+[Construction] Candidates: 90 starters, 119 mains, 159 desserts
+[Construction] Completed: 2000 proposals generated (5858 attempts).
+[Validation] Starting declarative validation...
+[Validation] 47 valid menus created.
+[Validation] Menus after proportion validation: 42
+
+=== Budget-Friendly (Economico) ===
+
+* Option 1 (45.5 €/person) *
+  Starter: 100 Percent Whole Wheat Bread (7.0 €)
+   ↳ fish-free option: Berry Blue Cheese Watercress Salad (7.0 €)
+  Main: Bacon Mac and Cheese for Crockpot (14.0 €) [fish-free]
+  Dessert: Velvet Apricot Oatmeal Smoothie (7.0 €) [fish-free]
+  Wines: Silver Oak Cabernet + Bogle Cabernet Sauvignon + Williams & Humbert Sherry (17.5 € paired per dish)
+  Total per person: 45.5 € | Total event: 910.0 € (20 guests)
+  Why: Budget-friendly choice
+       • Starter's salty harmonizes with main's umami
+       • Fruit dessert refreshes palate after fatty main course
+       • Seasonal spring starter selection
+       • Full-bodied red wine enhances umami in starter
+       • Full-bodied red wine complements fatty main course
+       • Sweet wine complements sweet dessert
+       • Low-complexity comfort dishes for family gathering
+       • Pasta in starter/main not repeated in dessert
+       • regional style main course fits family gathering
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+
+=== Mid-range options (Medio) ===
+
+* Option 1 (54.5 €/person) *
+  Starter: Kombu Chicken Soup with Carrots and Mushrooms (14.0 €) [fish-free]
+  Main: Moroccan Chicken and Couscous (14.0 €) [fish-free]
+  Dessert: Piña Colada Bars (14.0 €) [fish-free]
+  Wines: Josh Cellars Cabernet Sauvignon + Kendall-Jackson Cabernet Sauvignon + Selbach-Oster Riesling (12.5 € paired per dish)
+  Total per person: 54.5 € | Total event: 1090.0 € (20 guests)
+  Why: Balanced quality-price option
+       • Starter's salty harmonizes with main's umami
+       • Fruit dessert refreshes palate after fatty main course
+       • Seasonal spring starter selection
+       • Full-bodied red wine enhances umami in starter
+       • Full-bodied red wine complements fatty main course
+       • Sweet wine complements sweet dessert
+       • Soup starter without cream/broth main avoids repetition
+       • fusion style main course fits family gathering
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+
+=== Premium selections (Premium) ===
+
+* Option 1 (57.0 €/person) *
+  Starter: 100 Percent Whole Wheat Bread (7.0 €)
+   ↳ fish-free option: Berry Blue Cheese Watercress Salad (7.0 €)
+  Main: Baked Ziti Made Lighter (21.0 €) [fish-free]
+  Dessert: Frosted Walnut Brownie Pie (14.0 €) [fish-free]
+  Wines: Decoy Cabernet Sauvignon + Rombauer Chardonnay + Williams & Humbert Sherry (15.0 € paired per dish)
+  Total per person: 57.0 € | Total event: 1140.0 € (20 guests)
+  Why: Premium, top-quality selection
+       • Starter's salty harmonizes with main's sweet
+       • Seasonal spring starter selection
+       • pasta main balanced with non-fruit dessert
+       • Full-bodied red wine enhances umami in starter
+       • Fruity white wine cuts saltiness of main
+       • Sweet wine complements sweet dessert
+       • Low-complexity comfort dishes for family gathering
+       • Pasta in starter/main not repeated in dessert
+       • classic style main course fits family gathering
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+
+=== End of proposal ===
+CLIPS> 

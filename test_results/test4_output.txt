@@ -1,0 +1,67 @@
+=========================================
+TEST 4 - CONFIGURATION
+=========================================
+
+;; TEST 4: Bautizo de otoño, presupuesto medio-bajo, vegan y no-oil
+;; Características: christening, autumn, 30 invitados, 25-75€, sin vino, vegan + no-oil obligatorio
+
+(deffunction cargar-solicitud ()
+  (bind ?id test4-christening-autumn)
+  
+  (make-instance ?id of solicitud
+    (id ?id)
+    (tipo-evento christening)
+    (temporada autumn)
+    (estilo cualquiera)
+    (comensales 30)
+    (precio-min 35.0)
+    (precio-max 75.0)
+    (vino no)
+    (vinos-por-plato no)
+    (bebida-general indistinto)
+    (dietas-obligatorias (create$ vegan no-oil-added))
+    (dietas-soft (create$))
+    (restricciones-ingredientes (create$ egg))
+    (restricciones-ingredientes-soft (create$))
+    (mostrar-explicacion si)
+    (opciones-por-categoria 1)
+    (estado pendiente))
+  
+  (printout t "[Data] Test 4: Christening Autumn - Loaded successfully!" crlf))
+
+=========================================
+EXECUTION OUTPUT
+=========================================
+
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> CLIPS> +%:#%##%%%%%%%%%%%%%%%%%%%%%
+TRUE
+CLIPS> $!!!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> !!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> +**+**+*+************+**********+***+%%*****+******
+TRUE
+CLIPS> CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> [Data] Test 4: Christening Autumn - Loaded successfully!
+CLIPS> [water]
+CLIPS> [low_carb_rosemary_pecan_chicken_salad_on_zucchini_chips]
+CLIPS> TRUE
+CLIPS> [Input] Active request: test4-christening-autumn (christening - autumn)
+[Filtering] Accepted: 10 | Discarded: 2011
+[Construction] Generating menus with limit 2000...
+[Construction] Candidates: 3 starters, 1 mains, 6 desserts
+[Construction] Completed: 16 proposals generated (10000 attempts).
+[Validation] Starting declarative validation...
+[Validation] 0 valid menus created.
+[Validation] Menus after proportion validation: 0
+
+No menus were found that satisfy the constraints.
+
+=== End of proposal ===
+CLIPS> 

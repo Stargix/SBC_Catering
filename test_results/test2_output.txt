@@ -1,0 +1,128 @@
+=========================================
+TEST 2 - CONFIGURATION
+=========================================
+
+;; TEST 2: Comunion invernal, presupuesto medio, sin alcohol
+;; Características: communion, winter, 60 invitados, 40-70€, sin alcohol, gluten-free obligatorio
+
+(deffunction cargar-solicitud ()
+  (bind ?id test2-communion-winter)
+  
+  (make-instance ?id of solicitud
+    (id ?id)
+    (tipo-evento communion)
+    (temporada winter)
+    (estilo cualquiera)
+    (comensales 60)
+    (precio-min 40.0)
+    (precio-max 70.0)
+    (vino no)
+    (vinos-por-plato no)
+    (bebida-general indistinto)
+    (dietas-obligatorias (create$ gluten-free))
+    (dietas-soft (create$))
+    (restricciones-ingredientes (create$ shellfish))
+    (restricciones-ingredientes-soft (create$))
+    (mostrar-explicacion si)
+    (opciones-por-categoria 1)
+    (estado pendiente))
+  
+  (printout t "[Data] Test 2: Corporate Winter - Loaded successfully!" crlf))
+
+=========================================
+EXECUTION OUTPUT
+=========================================
+
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> CLIPS> +%:#%##%%%%%%%%%%%%%%%%%%%%%
+TRUE
+CLIPS> $!!!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> !!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> +**+**+*+************+**********+***+%%*****+******
+TRUE
+CLIPS> CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> [Data] Test 2: Corporate Winter - Loaded successfully!
+CLIPS> [water]
+CLIPS> [low_carb_rosemary_pecan_chicken_salad_on_zucchini_chips]
+CLIPS> TRUE
+CLIPS> [Input] Active request: test2-communion-winter (communion - winter)
+[Filtering] Accepted: 203 | Discarded: 1818
+[Construction] Generating menus with limit 2000...
+[Construction] Candidates: 61 starters, 88 mains, 54 desserts
+[Construction] Completed: 2000 proposals generated (3177 attempts).
+[Validation] Starting declarative validation...
+[Validation] 53 valid menus created.
+[Validation] Menus after proportion validation: 46
+
+=== Budget-Friendly (Economico) ===
+
+* Option 1 (41.7 €/person) *
+  Starter: Mashed Cauliflower with Cheese and Chives (10.5 €)
+  Main: Cranberry Pork Roast 4 (14.0 €)
+  Dessert: DEEP DISH CARAMEL APPLE PIE (14.0 €)
+  Drink: Hibiscus Red Tea (3.2 €)
+  Total per person: 41.7 € | Total event: 2502.0 € (60 guests)
+  Why: Budget-friendly choice
+       • Starter's acidic harmonizes with main's sweet
+       • Hot starter perfect for winter season
+       • Progression from vegetable starter to meat main
+       • Herbal tea pairing for non-alcoholic option
+       • Meat main without meat dessert avoids protein overload
+       • All dishes meet gluten-free diet
+       • fusion style main course fits communion
+       • Varied dish categories throughout (no repetition)
+       • Avoids all restricted ingredients
+       • Scalable for large event (60 guests)
+
+=== Mid-range options (Medio) ===
+
+* Option 1 (54.3 €/person) *
+  Starter: Slow Cooker Soup Beans & Ham (24.5 €)
+  Main: Moroccan Skillet Chicken (14.0 €)
+  Dessert: Cranberry Almond Energy Bites (14.0 €)
+  Drink: Chamomile Infusion (1.8 €)
+  Total per person: 54.3 € | Total event: 3258.0 € (60 guests)
+  Why: Balanced quality-price option
+       • Starter's salty harmonizes with main's umami
+       • Fruit dessert refreshes palate after fatty main course
+       • Hot starter perfect for winter season
+       • Hearty menu (1190 kcal) for winter
+       • Herbal tea pairing for non-alcoholic option
+       • Soup starter without cream/broth main avoids repetition
+       • All dishes meet gluten-free diet
+       • fusion style main course fits communion
+       • Varied dish categories throughout (no repetition)
+       • Recurring umami in starter and main creates coherence
+       • Avoids all restricted ingredients
+       • Scalable for large event (60 guests)
+
+=== Premium selections (Premium) ===
+
+* Option 1 (62.5 €/person) *
+  Starter: Italian Vegetable + Antipasto Salad (21.0 €)
+  Main: Sausage, Sweet Potato & Apple Schnitz Stew (24.5 €)
+  Dessert: Cookie Dough Nut Butter (14.0 €)
+  Drink: Ginger Lemon Blend (3.0 €)
+  Total per person: 62.5 € | Total event: 3750.0 € (60 guests)
+  Why: Premium, top-quality selection
+       • Starter's salty harmonizes with main's sweet
+       • Hot starter perfect for winter season
+       • Progression from vegetable starter to meat main
+       • Herbal tea pairing for non-alcoholic option
+       • Meat main without meat dessert avoids protein overload
+       • All dishes meet gluten-free diet
+       • regional style main course fits communion
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+       • Avoids all restricted ingredients
+       • Scalable for large event (60 guests)
+
+=== End of proposal ===
+CLIPS> 

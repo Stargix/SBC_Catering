@@ -1,0 +1,128 @@
+=========================================
+TEST 1 - CONFIGURATION
+=========================================
+
+;; TEST 1: Boda de verano, presupuesto alto, vinos por plato
+;; Características: wedding, summer, 50 invitados, 80-150€, vinos por plato, vegetariano soft
+
+(deffunction cargar-solicitud ()
+  (bind ?id test1-wedding-summer)
+  
+  (make-instance ?id of solicitud
+    (id ?id)
+    (tipo-evento wedding)
+    (temporada summer)
+    (estilo cualquiera)
+    (comensales 50)
+    (precio-min 80.0)
+    (precio-max 150.0)
+    (vino si)
+    (vinos-por-plato si)
+    (bebida-general indistinto)
+    (dietas-obligatorias (create$))
+    (dietas-soft (create$ vegetarian))
+    (restricciones-ingredientes (create$))
+    (restricciones-ingredientes-soft (create$ garlic))
+    (mostrar-explicacion si)
+    (opciones-por-categoria 1)
+    (estado pendiente))
+  
+  (printout t "[Data] Test 1: Wedding Summer - Loaded successfully!" crlf))
+
+=========================================
+EXECUTION OUTPUT
+=========================================
+
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> CLIPS> +%:#%##%%%%%%%%%%%%%%%%%%%%%
+TRUE
+CLIPS> $!!!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> !!!!!!!!!!!!!!!!!!
+TRUE
+CLIPS> +**+**+*+************+**********+***+%%*****+******
+TRUE
+CLIPS> CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> !
+TRUE
+CLIPS> [Data] Test 1: Wedding Summer - Loaded successfully!
+CLIPS> [water]
+CLIPS> [low_carb_rosemary_pecan_chicken_salad_on_zucchini_chips]
+CLIPS> TRUE
+CLIPS> [Input] Active request: test1-wedding-summer (wedding - summer)
+[Filtering] Accepted: 455 | Discarded: 1566
+[Construction] Generating menus with limit 2000...
+[Construction] Candidates: 102 starters, 201 mains, 152 desserts
+[Construction] Completed: 2000 proposals generated (2876 attempts).
+[Validation] Starting declarative validation...
+[Validation] 98 valid menus created.
+[Validation] Menus after proportion validation: 53
+
+=== Budget-Friendly (Economico) ===
+
+* Option 1 (80.5 €/person) *
+  Starter: Homemade bread (28.0 €) [vegetarian, no garlic]
+  Main: "Kolokithia Varkoules" Cheese Zucchini Boats (21.0 €) [vegetarian, no garlic]
+  Dessert: Zwieback Apple Schlupfer – German Swabian Dessert (14.0 €) [vegetarian, no garlic]
+  Wines: Mateus Rosé + Kendall-Jackson Cabernet Sauvignon + Sandeman 40 Years Old Tawny Porto (17.5 € paired per dish)
+  Total per person: 80.5 € | Total event: 4025.0 € (50 guests)
+  Why: Budget-friendly choice
+       • Starter's salty harmonizes with main's fatty
+       • Fruit dessert refreshes palate after fatty main course
+       • Warm starter suitable for summer
+       • Light menu (679 kcal) for summer
+       • Red wine pairs well with starter
+       • Full-bodied red wine complements fatty main course
+       • Sweet wine complements sweet dessert
+       • modern style main course fits wedding
+       • Varied dish categories throughout (no repetition)
+       • Recurring salty in starter and main creates coherence
+       • Scalable for large event (50 guests)
+
+=== Mid-range options (Medio) ===
+
+* Option 1 (91.5 €/person) *
+  Starter: Recipe: Summer Vegetable Grain Salad (28.0 €) [vegetarian, no garlic]
+  Main: Pressure Cooker Ribollita (Tuscan Bean and Vegetable Stew) (28.0 €) [vegetarian]
+   ↳ without-garlic option: Crock Pot Meatloaf (28.0 €)
+  Dessert: Guinness Double Chocolate Chunk Ice Cream (14.0 €) [vegetarian, no garlic]
+  Wines: Josh Cellars Cabernet Sauvignon + Cakebread Cellars Vin de Porche Rosé + Sandeman 40 Years Old Tawny Porto (21.5 € paired per dish)
+  Total per person: 91.5 € | Total event: 4575.0 € (50 guests)
+  Why: Balanced quality-price option
+       • Cold starter appropriate for summer season
+       • Full-bodied red wine complements fatty starter
+       • Red wine pairs well with main course
+       • Sweet wine complements sweet dessert
+       • fusion style main course fits wedding
+       • Recurring salty in starter and main creates coherence
+       • Scalable for large event (50 guests)
+       • Temperature contrast between hot and cold courses
+
+=== Premium selections (Premium) ===
+
+* Option 1 (106.5 €/person) *
+  Starter: Apple Cabbage Salad (21.0 €) [vegetarian, no garlic]
+  Main: BROCCOLI LASAGNA BIANCA (28.0 €) [vegetarian]
+   ↳ without-garlic option: Summer Dinner Recipe: Turkey Koftas with Toasted Pita (28.0 €)
+  Dessert: Strawberry Cheesecake French Toast Bake (31.5 €) [vegetarian, no garlic]
+  Wines: Peter Michael Chardonnay + Silver Oak Cabernet + Adega Cartuxa Moscatel (26.0 € paired per dish)
+  Total per person: 106.5 € | Total event: 5325.0 € (50 guests)
+  Why: Premium, top-quality selection
+       • Starter's sweet harmonizes with main's savory
+       • Fruit dessert refreshes palate after fatty main course
+       • Cold starter appropriate for summer season
+       • Light menu (691 kcal) for summer
+       • Fruity white wine pairs well with starter
+       • Full-bodied red wine complements fatty main course
+       • Sweet wine complements sweet dessert
+       • Pasta in starter/main not repeated in dessert
+       • fusion style main course fits wedding
+       • Varied dish categories throughout (no repetition)
+       • Scalable for large event (50 guests)
+       • Temperature contrast between hot and cold courses
+
+=== End of proposal ===
+CLIPS> 
